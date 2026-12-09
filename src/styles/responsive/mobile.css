@@ -1,0 +1,17 @@
+/* Fine-tuning for narrow phones. The rest of the site is mobile-first
+   by default (its unqueried base styles already target this range),
+   so this file only holds the few spots that need extra-small tweaks. */
+
+@media (max-width: 480px) {
+  .page-banner-panel {
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .hero-quote {
+    font-size: var(--text-h6);
+  }
+
+  .cta-band h2 {
+    font-size: var(--text-h3);
+  }
+}

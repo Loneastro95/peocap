@@ -1,0 +1,38 @@
+.about-visual {
+  position: relative;
+}
+
+.about-leaf {
+  opacity: 0.85;
+}
+
+.about-leaf--1 {
+  position: absolute;
+  top: -2rem;
+  inset-inline-start: -1.5rem;
+  width: 45%;
+  opacity: 0.8;
+}
+
+.about-leaf--2 {
+  position: relative;
+  width: 70%;
+  margin-inline-start: auto;
+}
+
+.about-quote {
+  background: #fff;
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-md);
+  margin: 0;
+  position: relative;
+}
+
+.about-quote p {
+  font-family: var(--font-heading);
+  font-size: var(--text-h5);
+  font-style: italic;
+  color: var(--color-ink);
+  margin: 0;
+}

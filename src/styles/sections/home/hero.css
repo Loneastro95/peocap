@@ -1,0 +1,62 @@
+.hero {
+  position: relative;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  padding-block: var(--space-9) var(--space-10);
+  color: #fff;
+  overflow: hidden;
+  background-image: url("../../../assets/images/hero-banner-growth-coins.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Dark gradient so heading/quote text stays legible over any part of the
+   photo, regardless of where its brighter/busier areas land. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    rgba(21, 25, 56, 0.94) 0%,
+    rgba(21, 25, 56, 0.85) 45%,
+    rgba(21, 25, 56, 0.68) 100%
+  );
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 85% 20%, rgba(124, 192, 71, 0.35), transparent 55%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  max-width: 640px;
+}
+
+.hero-logo {
+  width: 72px;
+  height: 72px;
+  margin-bottom: var(--space-5);
+}
+
+.hero h1 {
+  color: #fff;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.45);
+}
+
+.hero-quote {
+  font-family: var(--font-heading);
+  font-size: var(--text-h5);
+  font-style: italic;
+  color: var(--color-primary);
+  border-inline-start: 3px solid var(--color-primary);
+  padding-inline-start: var(--space-4);
+  margin-block: var(--space-5);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+}

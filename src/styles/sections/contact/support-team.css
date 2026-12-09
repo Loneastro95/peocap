@@ -1,0 +1,30 @@
+.branches-heading {
+  margin-top: var(--space-6);
+}
+
+.contact-detail {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+
+.contact-detail-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  flex-shrink: 0;
+}
+
+.contact-detail h3 {
+  font-size: var(--text-h6);
+  margin-bottom: var(--space-1);
+}
+
+.contact-detail p {
+  margin-bottom: 0;
+}

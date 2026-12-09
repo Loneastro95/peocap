@@ -1,0 +1,44 @@
+.approach-grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.approach-card {
+  background-color: #fff;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+}
+
+.approach-card:nth-child(2) {
+  border-color: var(--color-ink);
+}
+
+.approach-card h3 {
+  font-size: var(--text-h5);
+  font-style: italic;
+  margin-bottom: var(--space-4);
+}
+
+.approach-card ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.approach-card li {
+  position: relative;
+  padding-inline-start: var(--space-5);
+  color: var(--color-text-muted);
+}
+
+.approach-card li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.5em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+}

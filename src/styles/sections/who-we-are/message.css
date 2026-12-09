@@ -1,0 +1,9 @@
+.message-photo {
+  width: 240px;
+  height: 240px;
+}
+
+.message-signoff {
+  color: var(--color-ink);
+  margin-bottom: 0;
+}

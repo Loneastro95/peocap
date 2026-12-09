@@ -1,0 +1,15 @@
+.apply-form-intro {
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+.apply-form-note {
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
+  margin-top: var(--space-5);
+}
+
+.apply-form-link {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}

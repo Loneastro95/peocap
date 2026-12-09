@@ -1,0 +1,21 @@
+.contact-form-card {
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.form-note {
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
+}
+
+.form-status {
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary-light);
+  color: var(--color-ink);
+  display: none;
+}
+
+.form-status.is-visible {
+  display: block;
+}

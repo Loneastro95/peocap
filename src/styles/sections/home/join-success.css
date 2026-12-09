@@ -1,0 +1,11 @@
+.cta-band {
+  position: relative;
+  background-color: var(--color-primary);
+  color: var(--color-ink);
+  text-align: center;
+  padding-block: var(--space-8);
+}
+
+.cta-band h2 {
+  color: var(--color-ink);
+}

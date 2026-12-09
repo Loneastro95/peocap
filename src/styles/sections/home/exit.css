@@ -1,0 +1,8 @@
+.step-exit .process-step-index {
+  background-color: var(--color-ink);
+  color: #fff;
+}
+
+.step-exit .btn {
+  margin-top: var(--space-3);
+}

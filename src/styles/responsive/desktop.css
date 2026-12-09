@@ -1,0 +1,39 @@
+/* Overrides that kick in from desktop widths upward. */
+
+@media (min-width: 900px) {
+  /* Scoped to .site-header so these reliably win over navbar.css's
+     mobile-first base rules regardless of CSS import/load order. */
+  .site-header .nav-toggle {
+    display: none;
+  }
+
+  .site-header .nav-menu {
+    position: static;
+    background: none;
+    box-shadow: none;
+    flex-direction: row;
+    align-items: center;
+    padding: 0;
+    gap: var(--space-6);
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .site-header .nav-links {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-5);
+  }
+
+  .site-header .nav-cta,
+  .site-header .nav-cta .btn {
+    width: auto;
+  }
+}
+
+@media (min-width: 1000px) {
+  .grid--4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

@@ -1,0 +1,22 @@
+.partners-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-7);
+}
+
+.partners-strip img {
+  max-height: 88px;
+  width: auto;
+  filter: grayscale(1);
+  opacity: 0.75;
+  transition:
+    filter var(--duration-base) var(--ease-standard),
+    opacity var(--duration-base) var(--ease-standard);
+}
+
+.partners-strip img:hover {
+  filter: grayscale(0);
+  opacity: 1;
+}
