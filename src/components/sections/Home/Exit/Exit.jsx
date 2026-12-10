@@ -1,13 +1,11 @@
+import Card from "../../../ui/Card/Card";
 import Button from "../../../ui/Button/Button";
 import "../../../../styles/sections/home/exit.css";
 
 function Exit() {
   return (
-    <li className="process-step step-exit">
-      <span className="process-step-index" aria-hidden="true">
-        6
-      </span>
-      <div>
+    <li className="timeline-item timeline-item--right step-exit">
+      <Card className="timeline-card">
         <h3>The Exit</h3>
         <p>
           After a minimum period of 12 months, and once all funding is repaid, we sell our equity
@@ -17,7 +15,11 @@ function Exit() {
         <Button to="/who-we-are" variant="outline">
           Read More
         </Button>
-      </div>
+      </Card>
+      <span className="timeline-connector" aria-hidden="true" />
+      <span className="timeline-marker" aria-hidden="true">
+        6
+      </span>
     </li>
   );
 }

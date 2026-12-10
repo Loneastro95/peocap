@@ -12,6 +12,13 @@
     grid-template-columns: 1fr 1fr;
     gap: var(--space-5);
   }
+
+  /* Scoped to .section so this reliably wins over why-choose-peocap.css's
+     base rule regardless of load order — that stylesheet is lazy-loaded
+     with the Home page chunk, so it can mount after this file. */
+  .section .why-choose-banner {
+    min-height: 320px;
+  }
 }
 
 @media (min-width: 720px) {
@@ -41,5 +48,54 @@
 
   .split--reverse > * {
     direction: ltr;
+  }
+
+  /* "Our Services" timeline switches from the mobile single-column,
+     left-pinned line to an alternating two-sided layout. Every selector
+     here is scoped under `.timeline` purely for specificity — see the
+     load-order note in services.css. */
+  .timeline.timeline::before {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .timeline .timeline-item {
+    display: grid;
+    grid-template-columns: 1fr 80px 1fr;
+    align-items: center;
+    column-gap: var(--space-6);
+    padding-inline-start: 0;
+  }
+
+  .timeline .timeline-marker {
+    position: static;
+    grid-column: 2;
+    justify-self: center;
+    transform: none;
+  }
+
+  .timeline .timeline-connector {
+    position: static;
+    grid-column: 2;
+    width: 40px;
+  }
+
+  .timeline .timeline-item--left .timeline-card {
+    grid-column: 1;
+    justify-self: end;
+    text-align: end;
+  }
+
+  .timeline .timeline-item--left .timeline-connector {
+    justify-self: start;
+  }
+
+  .timeline .timeline-item--right .timeline-card {
+    grid-column: 3;
+    justify-self: start;
+  }
+
+  .timeline .timeline-item--right .timeline-connector {
+    justify-self: end;
   }
 }

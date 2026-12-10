@@ -1,41 +1,71 @@
-/* Shared layout for the "Our Services" step-by-step list.
+/* Alternating vertical timeline for "Our Services".
    Each step component (Funding, HandsOnInvolvement, Equity, Goal,
-   SupportServices, Exit) renders this same markup pattern and adds its
-   own accent colour via its own stylesheet — see e.g. funding.css. */
+   SupportServices, Exit) renders this same markup pattern — a card, a
+   short connector, and a numbered marker — and adds its own accent
+   colour via its own stylesheet (see e.g. funding.css).
 
-.process-list {
+   Mobile-first base below: a single-column list with the line and
+   markers pinned to the left edge. The alternating two-sided layout is
+   a breakpoint override — see styles/responsive/tablet.css — scoped
+   under `.timeline` so it reliably wins over this file regardless of
+   CSS load order (this stylesheet is lazy-loaded with the Home page
+   chunk and can mount after the eagerly-loaded responsive files). */
+
+.timeline {
+  position: relative;
+  max-width: 920px;
+  margin-inline: auto;
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--space-7);
 }
 
-.process-step {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: var(--space-5);
-  padding: var(--space-6);
-  background-color: #fff;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 20px;
+  width: 2px;
+  background-color: var(--color-border);
 }
 
-.process-step-index {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  font-family: var(--font-heading);
-  font-size: var(--text-h6);
-  flex-shrink: 0;
+.timeline-item {
+  position: relative;
+  padding-inline-start: 56px;
 }
 
-.process-step h3 {
+.timeline-card h3 {
   font-size: var(--text-h5);
   margin-bottom: var(--space-2);
 }
 
-.process-step p {
+.timeline-card p {
   margin-bottom: 0;
+}
+
+.timeline-marker {
+  position: absolute;
+  top: var(--space-6);
+  left: 20px;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-family: var(--font-heading);
+  font-size: var(--text-h6);
+  box-shadow: var(--shadow-sm);
+  z-index: 2;
+}
+
+.timeline-connector {
+  position: absolute;
+  top: calc(var(--space-6) + 20px);
+  left: 20px;
+  width: 36px;
+  height: 2px;
+  background-color: var(--color-border);
 }

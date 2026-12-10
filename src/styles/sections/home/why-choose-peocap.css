@@ -1,3 +1,13 @@
-.why-choose-media {
+/* Full-bleed photographic divider between the reasons grid and About
+   PeoCap — a quieter, duotone-tinted echo of the Hero's photo treatment
+   (no text sits on it, so the tint stays light rather than hero-dark). */
+.why-choose-banner {
   margin-top: var(--space-7);
+  min-height: 220px;
+  background-image: linear-gradient(rgba(21, 25, 56, 0.74), rgba(21, 25, 56, 0.74)),
+    radial-gradient(circle at 12% 88%, rgba(124, 192, 71, 0.45), transparent 55%),
+    url("../../../assets/images/boardroom-office-stock.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }

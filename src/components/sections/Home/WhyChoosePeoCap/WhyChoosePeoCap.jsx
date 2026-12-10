@@ -2,7 +2,6 @@ import Container from "../../../ui/Container/Container";
 import SectionHeading from "../../../ui/SectionHeading/SectionHeading";
 import Card, { CardIcon } from "../../../ui/Card/Card";
 import Icon from "../../../ui/Icon/Icon";
-import boardroomImage from "../../../../assets/images/boardroom-office-stock.jpg";
 import "../../../../styles/sections/home/why-choose-peocap.css";
 
 const REASONS = [
@@ -39,16 +38,8 @@ function WhyChoosePeoCap() {
             </Card>
           ))}
         </div>
-        <div className="media-frame why-choose-media">
-          <img
-            src={boardroomImage}
-            alt="Empty modern boardroom with a conference table, representing PeoCap's strategic business support"
-            width="1600"
-            height="1199"
-            loading="lazy"
-          />
-        </div>
       </Container>
+      {/* <div className="why-choose-banner" aria-hidden="true" /> */}
     </section>
   );
 }

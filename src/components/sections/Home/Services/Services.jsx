@@ -17,7 +17,7 @@ function Services() {
           title="Our Services"
           description="PeoCap partners with businesses by funding purchase orders or invoices, enabling them to meet their operational needs while sharing in their success."
         />
-        <ol className="process-list">
+        <ol className="timeline">
           <Funding />
           <HandsOnInvolvement />
           <Equity />

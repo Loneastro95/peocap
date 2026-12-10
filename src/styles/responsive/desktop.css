@@ -30,6 +30,10 @@
   .site-header .nav-cta .btn {
     width: auto;
   }
+
+  .section .why-choose-banner {
+    min-height: 420px;
+  }
 }
 
 @media (min-width: 1000px) {
