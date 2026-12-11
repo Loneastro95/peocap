@@ -37,7 +37,7 @@ function Message() {
             Managing Director
           </p>
         </div>
-        <div className="round-photo message-photo">
+        <div className="message-photo">
           <img src={mphoHeadshot} alt="Mpho Tsheole, Managing Director of PeoCap" width="600" height="600" />
         </div>
       </Container>

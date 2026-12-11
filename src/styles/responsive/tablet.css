@@ -50,6 +50,15 @@
     direction: ltr;
   }
 
+  /* WhoWeAre's Message section: keep the Managing Director's photo in
+     view alongside the letter as it scrolls, once the two columns sit
+     side by side. */
+  .message-photo {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-5));
+    align-self: start;
+  }
+
   /* "Our Services" timeline switches from the mobile single-column,
      left-pinned line to an alternating two-sided layout. Every selector
      here is scoped under `.timeline` purely for specificity — see the
