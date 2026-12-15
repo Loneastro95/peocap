@@ -66,6 +66,7 @@
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --duration-fast: 150ms;
   --duration-base: 250ms;
+  --duration-slow: 600ms;
 
   /*
     Breakpoints (reference only — CSS custom properties cannot be used

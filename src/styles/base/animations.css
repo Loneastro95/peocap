@@ -1,0 +1,175 @@
+/* ============================================================
+   Motion layer — a pure animation enhancement on top of the
+   existing design. Nothing here changes layout, color, size,
+   or spacing; it only adds opacity/transform transitions and
+   is skipped entirely for users who prefer reduced motion.
+
+   - "pc-page-in"/"pc-fade-up" keyframes play once on mount.
+   - .reveal-up/.reveal-fade + .is-visible are toggled at runtime
+     by src/utils/scrollReveal.js as existing elements enter the
+     viewport, then removed again once the transition finishes.
+   ============================================================ */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---- Page transition: fade the freshly-mounted route in ---- */
+  main#main {
+    animation: pc-page-in 420ms var(--ease-standard);
+  }
+
+  @keyframes pc-page-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* ---- Hero: always above the fold, so it plays on load
+     rather than waiting on a scroll trigger ---- */
+  .hero-logo,
+  .hero h1,
+  .hero-quote,
+  .hero > .container > .btn {
+    animation: pc-fade-up 700ms var(--ease-standard) both;
+  }
+
+  .hero-logo {
+    animation-delay: 0ms;
+  }
+
+  .hero h1 {
+    animation-delay: 90ms;
+  }
+
+  .hero-quote {
+    animation-delay: 180ms;
+  }
+
+  .hero > .container > .btn {
+    animation-delay: 270ms;
+  }
+
+  @keyframes pc-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* ---- Scroll reveal ---- */
+  .reveal-up,
+  .reveal-fade {
+    opacity: 0;
+    transition:
+      opacity var(--duration-slow) var(--ease-standard),
+      transform var(--duration-slow) var(--ease-standard);
+  }
+
+  .reveal-up {
+    transform: translateY(28px);
+  }
+
+  .reveal-up.is-visible,
+  .reveal-fade.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Gentle stagger for rows of repeated items (cards, timeline
+     steps, split text/image panes) as they reveal together. */
+  .grid > *:nth-child(2),
+  .timeline > li:nth-child(2),
+  .approach-grid > *:nth-child(2),
+  .split > *:nth-child(2) {
+    transition-delay: 90ms;
+  }
+
+  .grid > *:nth-child(3),
+  .timeline > li:nth-child(3) {
+    transition-delay: 180ms;
+  }
+
+  .grid > *:nth-child(4),
+  .timeline > li:nth-child(4) {
+    transition-delay: 270ms;
+  }
+
+  .timeline > li:nth-child(5) {
+    transition-delay: 360ms;
+  }
+
+  .timeline > li:nth-child(6) {
+    transition-delay: 450ms;
+  }
+
+  /* ---- Subtle image hover (existing framed/circular images) ---- */
+  .media-frame img,
+  .round-photo img {
+    transition: transform var(--duration-slow) var(--ease-standard);
+  }
+
+  .media-frame:hover img,
+  .round-photo:hover img {
+    transform: scale(1.05);
+  }
+
+  /* ---- Smooth color transitions on existing link hovers that
+     previously changed color instantly ---- */
+  .footer-grid a,
+  .nav-links a,
+  .apply-form-link {
+    transition: color var(--duration-base) var(--ease-standard);
+  }
+
+  .field input,
+  .field textarea {
+    transition: border-color var(--duration-base) var(--ease-standard);
+  }
+
+  /* ---- Mobile nav: cascade the links in as the panel opens ---- */
+  .nav-links li {
+    opacity: 0;
+    transform: translateY(-6px);
+    transition:
+      opacity var(--duration-base) var(--ease-standard),
+      transform var(--duration-base) var(--ease-standard);
+  }
+
+  .nav-menu.is-open .nav-links li {
+    opacity: 1;
+    transform: none;
+  }
+
+  .nav-menu.is-open .nav-links li:nth-child(2) {
+    transition-delay: 60ms;
+  }
+
+  .nav-menu.is-open .nav-links li:nth-child(3) {
+    transition-delay: 120ms;
+  }
+
+  .nav-menu.is-open .nav-links li:nth-child(4) {
+    transition-delay: 180ms;
+  }
+
+  .nav-menu.is-open .nav-links li:nth-child(5) {
+    transition-delay: 240ms;
+  }
+
+  /* Desktop nav is always inline and never toggled via .is-open —
+     keep links fully visible there regardless of state. */
+  @media (min-width: 900px) {
+    .site-header .nav-links li {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+}
